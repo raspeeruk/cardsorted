@@ -60,7 +60,7 @@ export function Footer() {
           <p className="masthead-label masthead-label-oxblood mb-4">
             COLOPHON &middot; END&nbsp;OF&nbsp;ISSUE
           </p>
-          <h2 className="font-display text-7xl leading-none tracking-tight text-ink lg:text-9xl">
+          <h2 className="font-display text-[clamp(32px,8vw,72px)] leading-none tracking-tight text-ink lg:text-9xl">
             {siteConfig.name}
             <span className="text-accent">.</span>
           </h2>
