@@ -85,8 +85,10 @@ export default function HomePage() {
                   </span>
                   <span className="h-4 w-px bg-rule" />
                   <span>
-                    <strong className="font-display text-2xl text-ink">3</strong>
-                    &nbsp;CFP/CFA editors
+                    <strong className="font-display text-2xl text-ink">
+                      US
+                    </strong>
+                    &nbsp;issuer disclosures
                   </span>
                 </div>
               </div>
@@ -150,9 +152,9 @@ export default function HomePage() {
               </h2>
             </div>
             <p className="hidden max-w-sm font-body text-base leading-snug text-ink-mid md:block">
-              Five cards. Selected by our CFP and CFA editors after evaluating
-              rewards yield, fee structure, approval odds, and the small print
-              you don&rsquo;t read.
+              Five cards selected by the CardSorted Editorial Team after
+              comparing published rewards yield, annual fees, typical score
+              tiers, and cardmember disclosures.
             </p>
           </div>
 
@@ -286,24 +288,23 @@ export default function HomePage() {
             <div className="lg:col-span-8">
               <div className="border-l-2 border-oxblood pl-8">
                 <p className="font-body text-xl leading-relaxed text-ink-mid">
-                  Most credit card sites are SEO machines that exist to push
-                  whatever pays the highest commission. We&rsquo;re a working
-                  editorial desk &mdash; one CFP, one CFA, one AFC &mdash; and
-                  we sort cards the same way a finance journalist would: by
-                  what they actually return per dollar, not by what the
-                  affiliate kickback looks like.
+                  Most credit card sites exist to push whatever pays the highest
+                  commission. {siteConfig.name} is an independent editorial
+                  research desk published by {siteConfig.publisher.legalName},
+                  sorting US credit cards by what they return per dollar of
+                  everyday spending rather than by referral payouts.
                 </p>
                 <p className="mt-6 font-body text-xl leading-relaxed text-ink-mid">
-                  Every card on this site has been read against its issuer
-                  agreement. Every APR has been verified this month. Every
-                  signup bonus has been valued in actual dollars, not
-                  marketing-speak. If a card doesn&rsquo;t hold up, we say
-                  so &mdash; even when the commission is good.
+                  Every card profile is compiled from publicly available issuer
+                  agreements and fee disclosures, with rewards and welcome
+                  offers translated into plain dollars. Rates, fees, and welcome
+                  offers change frequently; always verify current terms directly
+                  with the card issuer before applying.
                 </p>
               </div>
 
-              {/* Editor signatures */}
-              <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+              {/* Editorial desk attribution */}
+              <div className="mt-10 grid grid-cols-1 gap-6">
                 {AUTHORS.map((author) => (
                   <div key={author.slug} className="border-t border-rule pt-4">
                     <p className="masthead-label">{author.credentials}</p>
@@ -341,23 +342,23 @@ export default function HomePage() {
             {[
               {
                 num: "01",
-                title: "Independently reviewed",
-                desc: "Every card is reviewed by a CFP, CFA, or AFC. Recommendations are not signed off until two editors agree.",
+                title: "Independently researched",
+                desc: "Every card profile is compiled by the CardSorted Editorial Team from publicly available US issuer terms and fee disclosures.",
               },
               {
                 num: "02",
                 title: "Yield-ranked, not paid-ranked",
-                desc: "Cards are ordered by rewards yield against typical spend. Affiliate commission has zero weight in our rankings.",
+                desc: "Cards are ordered by rewards yield against typical spend. Affiliate commission has zero weight in our editorial ratings.",
               },
               {
                 num: "03",
                 title: "Score-filtered always",
-                desc: "We only show you cards you have a real chance of being approved for. No wasted hard inquiries.",
+                desc: "We group cards by typical credit-score tiers so you can focus on options aligned with your credit profile before applying.",
               },
               {
                 num: "04",
-                title: "Verified monthly",
-                desc: "APRs, fees, and signup bonuses are re-checked the first week of every month. The dateline shows the last verification.",
+                title: "Verify current terms",
+                desc: "Rates, fees, and welcome offers change frequently; we update profiles periodically and always advise verifying current terms directly with the card issuer.",
               },
             ].map((item) => (
               <div key={item.num}>

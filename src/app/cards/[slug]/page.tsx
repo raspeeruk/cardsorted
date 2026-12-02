@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { createMetadata } from "@/lib/seo/metadata";
 import { SITE_NAME, AUTHORS } from "@/lib/site.config";
 import { cards, getCardBySlug, getCardsByCategory } from "@/lib/data/cards";
+import { getAffiliateGoPath, US_REG_Z_DISCLAIMER } from "@/lib/data/affiliates";
 import { AffiliateDisclosure } from "@/components/content/AffiliateDisclosure";
 import { AuthorByline } from "@/components/content/AuthorByline";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!card) return {};
   return createMetadata({
     title: `${card.name} Review — Rewards, Fees & Who It's For`,
-    description: `${card.name} review: ${card.rewardsRate}, ${card.annualFee === 0 ? "no annual fee" : `$${card.annualFee}/year`}, ${card.aprMin}%–${card.aprMax}% APR. Expert analysis of rewards, fees, and approval odds from ${SITE_NAME}.`,
+    description: `${card.name} review: ${card.rewardsRate}, ${card.annualFee === 0 ? "no annual fee" : `$${card.annualFee}/year`}, ${card.aprMin}%–${card.aprMax}% APR. Editorial breakdown of rewards, fees, and typical score tiers from ${SITE_NAME}.`,
     path: `/cards/${slug}`,
   });
 }
@@ -38,6 +39,7 @@ export default async function CardReviewPage({ params }: Props) {
 
   const content = getCardContent(slug);
   const reviewer = AUTHORS[0];
+  const affiliateGoPath = getAffiliateGoPath(card.slug);
   const relatedCards = getCardsByCategory(card.categories[0])
     .filter((c) => c.slug !== card.slug)
     .slice(0, 4);
@@ -164,17 +166,35 @@ export default async function CardReviewPage({ params }: Props) {
               </dl>
 
               {/* CTA */}
-              <a
-                href={card.affiliateUrl}
-                target="_blank"
-                rel="noopener noreferrer sponsored"
-                className="mt-8 block w-full border-2 border-ink bg-ink py-5 text-center font-mono text-sm font-bold uppercase tracking-wider text-surface transition-colors hover:bg-accent hover:border-accent"
-              >
-                Apply at {card.issuer}&nbsp;&rarr;
-              </a>
-              <p className="mt-3 text-center font-mono text-[10px] text-ink-fade">
-                APPLICATION&nbsp;OPENS&nbsp;ON&nbsp;{card.issuer.toUpperCase()}
-                &apos;S&nbsp;SECURE&nbsp;SITE
+              {affiliateGoPath ? (
+                <>
+                  <a
+                    href={affiliateGoPath}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    className="mt-8 block w-full border-2 border-ink bg-ink py-5 text-center font-mono text-sm font-bold uppercase tracking-wider text-surface transition-colors hover:bg-accent hover:border-accent"
+                  >
+                    Apply at {card.issuer}&nbsp;&rarr;
+                  </a>
+                  <p className="mt-3 text-center font-mono text-[10px] text-ink-fade">
+                    APPLICATION&nbsp;OPENS&nbsp;ON&nbsp;{card.issuer.toUpperCase()}
+                    &apos;S&nbsp;SECURE&nbsp;SITE
+                  </p>
+                </>
+              ) : (
+                <div className="mt-8 border border-rule bg-surface-card p-5">
+                  <p className="masthead-label masthead-label-oxblood">
+                    ISSUER&nbsp;VERIFICATION
+                  </p>
+                  <p className="mt-2 font-body text-sm leading-relaxed text-ink-mid">
+                    Direct partner links for the {card.name} are not currently
+                    active on {SITE_NAME}. Review current terms and apply
+                    directly on {card.issuer}&rsquo;s official website.
+                  </p>
+                </div>
+              )}
+              <p className="mt-3 font-body text-xs leading-relaxed text-ink-fade">
+                {US_REG_Z_DISCLAIMER}
               </p>
             </div>
           </div>

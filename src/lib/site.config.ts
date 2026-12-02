@@ -16,12 +16,24 @@ export interface Author {
   linkedin?: string;
 }
 
+export interface PublisherInfo {
+  legalName: string;
+  companyNumber: string;
+  registeredAddress: string;
+  streetAddress: string;
+  addressLocality: string;
+  postalCode: string;
+  addressCountry: string;
+  jurisdiction: string;
+}
+
 export interface SiteConfig {
   name: string;
   domain: string;
   url: string;
   tagline: string;
   description: string;
+  publisher: PublisherInfo;
   emails: {
     support: string;
     privacy: string;
@@ -54,6 +66,18 @@ export const siteConfig: SiteConfig = {
   description:
     "Compare credit cards by credit score, spending category, and rewards. CardSorted ranks every major US credit card so you find the right one in seconds — not hours.",
 
+  publisher: {
+    legalName: "Baxter House Consultants Ltd",
+    companyNumber: "10247877",
+    registeredAddress:
+      "132B Petersham Road, Richmond, TW10 6TZ, United Kingdom",
+    streetAddress: "132B Petersham Road",
+    addressLocality: "Richmond",
+    postalCode: "TW10 6TZ",
+    addressCountry: "GB",
+    jurisdiction: "England and Wales",
+  },
+
   emails: {
     support: "hello@cardsorted.com",
     privacy: "privacy@cardsorted.com",
@@ -62,49 +86,19 @@ export const siteConfig: SiteConfig = {
 
   authors: [
     {
-      slug: "rachel-torres",
-      name: "Rachel Torres",
-      credentials: "CFP",
-      title: "Certified Financial Planner",
-      bio: "Rachel Torres is a Certified Financial Planner (CFP) with 12 years of experience in consumer credit and personal finance. She previously worked as a credit analyst at a major US bank and now focuses on helping consumers navigate credit card rewards, annual fees, and approval odds. Rachel reviews all card recommendations on CardSorted for accuracy and consumer benefit.",
+      slug: "editorial-team",
+      name: "CardSorted Editorial Team",
+      credentials: "Baxter House Consultants Ltd",
+      title: "Editorial Research Desk",
+      bio: "The CardSorted Editorial Team is published by Baxter House Consultants Ltd (Company No. 10247877). Our desk compiles US credit card comparisons, fee breakdowns, and category guides from publicly available card issuer disclosures and cardmember agreements. Rates, fees, and welcome offers change frequently; always verify current terms directly with the card issuer.",
       expertise: [
-        "Credit card rewards optimization",
-        "Consumer credit analysis",
-        "Annual fee vs. rewards breakeven",
-        "Credit score improvement strategies",
-        "Balance transfer planning",
+        "Credit card rewards and fee comparisons",
+        "Public issuer disclosure research",
+        "Credit-tier and category card matching",
+        "Introductory APR and balance transfer structures",
+        "Credit building and secured card basics",
       ],
-      education: "B.S. Finance, University of Virginia",
-    },
-    {
-      slug: "david-chen",
-      name: "David Chen",
-      credentials: "CFA",
-      title: "Chartered Financial Analyst",
-      bio: "David Chen is a Chartered Financial Analyst (CFA) with a decade of experience in financial product analysis and consumer advocacy. He specializes in dissecting credit card terms, APR structures, and signup bonus valuations. David ensures CardSorted's comparison methodology is data-driven and transparent.",
-      expertise: [
-        "APR and fee structure analysis",
-        "Signup bonus valuation",
-        "Travel rewards point optimization",
-        "Business credit card strategy",
-        "Credit card market trends",
-      ],
-      education: "M.B.A. Finance, Columbia Business School",
-    },
-    {
-      slug: "nina-patel",
-      name: "Nina Patel",
-      credentials: "AFC",
-      title: "Accredited Financial Counselor",
-      bio: "Nina Patel is an Accredited Financial Counselor (AFC) dedicated to credit education and financial literacy. With 8 years counseling individuals on credit building, secured cards, and debt management, she brings a consumer-first perspective to CardSorted's editorial content.",
-      expertise: [
-        "Credit building strategies",
-        "Secured and student card guidance",
-        "Debt management and payoff planning",
-        "Financial literacy education",
-        "First-time credit card selection",
-      ],
-      education: "M.A. Financial Planning, Texas Tech University",
+      education: "Published by Baxter House Consultants Ltd",
     },
   ],
 
@@ -131,4 +125,5 @@ export const siteConfig: SiteConfig = {
 export const SITE_NAME = siteConfig.name;
 export const SITE_URL = siteConfig.url;
 export const SITE_DESCRIPTION = siteConfig.description;
+export const PUBLISHER = siteConfig.publisher;
 export const AUTHORS = siteConfig.authors;

@@ -6,7 +6,7 @@ import { cards } from "@/lib/data/cards";
 
 export const metadata: Metadata = createMetadata({
   title: "All Credit Card Reviews",
-  description: `Read expert reviews of ${cards.length}+ credit cards. Compare annual fees, APRs, rewards rates, and signup bonuses from every major US issuer. Updated monthly by ${SITE_NAME}.`,
+  description: `Read editorial reviews of ${cards.length}+ US credit cards. Compare annual fees, APRs, rewards rates, and welcome offers from major issuers on ${SITE_NAME}. Rates and terms change frequently; verify current terms with the issuer.`,
   path: "/cards",
 });
 
@@ -40,7 +40,7 @@ export default function CardsIndexPage() {
               Every <span className="ink-accent">card</span> on file.
             </h1>
             <p className="mt-6 max-w-2xl font-body text-lg leading-relaxed text-ink-mid">
-              Expert-reviewed breakdowns of every major US credit card — rewards rates, fees, approval odds, and who each card is genuinely for. Filed by issuer, scored by the desk.
+              Independent editorial breakdowns of major US credit cards — rewards rates, fees, typical score tiers, and who each card is suited for. Filed by issuer from publicly available disclosures.
             </p>
           </div>
         </div>

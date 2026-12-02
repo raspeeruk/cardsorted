@@ -1,4 +1,3 @@
-import DomainSaleNotice from "@/components/DomainSaleNotice";
 import ConsentScript from "next/script";
 import type { Metadata } from "next";
 import { Boldonse, STIX_Two_Text, Reddit_Mono } from "next/font/google";
@@ -85,7 +84,6 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
-        <DomainSaleNotice domain="cardsorted.com" />
       </body>
     </html>
   );

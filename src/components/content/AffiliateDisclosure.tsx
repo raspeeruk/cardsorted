@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site.config";
+import { US_REG_Z_DISCLAIMER } from "@/lib/data/affiliates";
 
 export function AffiliateDisclosure() {
   return (
@@ -9,10 +10,11 @@ export function AffiliateDisclosure() {
           DISCLOSURE&nbsp;&middot;&nbsp;FOOTNOTE
         </p>
         <p className="mt-2 font-body text-base leading-relaxed text-ink-mid">
-          {siteConfig.name} is a {siteConfig.voice.companyDescriptor}. We may
-          earn a commission when you apply for credit cards through links on
-          our site. This does not affect our ratings or the order in which
-          cards appear in our editorial recommendations.{" "}
+          {siteConfig.name} is a {siteConfig.voice.companyDescriptor} published
+          by {siteConfig.publisher.legalName}. We may earn a commission when you
+          apply for credit cards through tracked partner links on our site. This
+          does not affect our ratings or the order in which cards appear in our
+          editorial recommendations. {US_REG_Z_DISCLAIMER}{" "}
           <Link
             href="/about/editorial-policy"
             className="text-accent underline decoration-accent decoration-1 underline-offset-4 hover:text-accent-deep"

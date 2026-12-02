@@ -6,7 +6,7 @@ import { guides } from "@/lib/data/guides";
 
 export const metadata: Metadata = createMetadata({
   title: "Credit Card Guides & Education",
-  description: `Expert guides on credit scores, rewards optimization, balance transfers, and choosing the right card. Written and reviewed by certified financial professionals at ${SITE_NAME}.`,
+  description: `Plain-English guides on credit scores, rewards math, balance transfers, and choosing the right card. Published by the ${SITE_NAME} Editorial Team.`,
   path: "/guides",
 });
 
@@ -28,7 +28,7 @@ export default function GuidesIndexPage() {
               The plastic <span className="ink-accent">field guide</span>.
             </h1>
             <p className="mt-6 max-w-2xl font-body text-lg leading-relaxed text-ink-mid">
-              Expert-reviewed dossiers on credit scores, rewards strategy, and picking the right card for your goals — written by financial professionals, not affiliate copywriters.
+              Plain-English dossiers on credit scores, rewards math, and picking the right card for your goals — compiled from publicly available US issuer disclosures by the {SITE_NAME} Editorial Team.
             </p>
           </div>
         </div>

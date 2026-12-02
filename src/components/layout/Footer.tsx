@@ -125,8 +125,9 @@ export function Footer() {
             <p>
               All credit card information is presented without warranty. APRs,
               fees, and rewards are sourced from publicly available issuer
-              information and may change at any time. Always verify terms
-              directly with the card issuer before applying.
+              information. Rates, fees, and welcome offers change frequently;
+              always verify current terms directly with the card issuer before
+              applying.
             </p>
             <p>
               Credit score requirements are estimates based on publicly
@@ -138,9 +139,12 @@ export function Footer() {
         </div>
 
         {/* Bottom strip */}
-        <div className="flex items-center justify-between border-t border-rule py-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-rule py-6">
           <p className="masthead-label">
-            &copy; MMXXVI &middot; {siteConfig.name} &middot; All&nbsp;rights&nbsp;reserved
+            &copy; MMXXVI &middot; {siteConfig.name} &middot; Published by{" "}
+            {siteConfig.publisher.legalName} (Company No.{" "}
+            {siteConfig.publisher.companyNumber},{" "}
+            {siteConfig.publisher.registeredAddress})
           </p>
           <p className="masthead-label">PRINTED ON THE INTERNET</p>
         </div>
