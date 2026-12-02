@@ -1,7 +1,6 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git -C /Users/andrewspeer/Documents/GitHub/fundingzest log --oneline -20)",
       "WebFetch(domain:www.capitalbean.com)",
       "WebFetch(domain:www.pheabs.com)",
       "WebFetch(domain:capitalbean.com)",
