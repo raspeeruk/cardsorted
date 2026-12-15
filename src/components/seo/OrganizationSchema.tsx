@@ -6,8 +6,17 @@ export function OrganizationSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.name,
+    legalName: siteConfig.publisher.legalName,
+    identifier: siteConfig.publisher.companyNumber,
     url: siteConfig.url,
-    description: `${siteConfig.name} is a ${siteConfig.voice.companyDescriptor} that helps consumers find the best credit card for their credit score, spending habits, and financial goals.`,
+    description: `${siteConfig.name} is a ${siteConfig.voice.companyDescriptor} published by ${siteConfig.publisher.legalName} that helps consumers compare US credit cards by credit tier, spending habits, and rewards.`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: siteConfig.publisher.streetAddress,
+      addressLocality: siteConfig.publisher.addressLocality,
+      postalCode: siteConfig.publisher.postalCode,
+      addressCountry: siteConfig.publisher.addressCountry,
+    },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",

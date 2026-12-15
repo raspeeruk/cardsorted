@@ -5,7 +5,7 @@ import { SITE_NAME, siteConfig } from "@/lib/site.config";
 
 export const metadata: Metadata = createMetadata({
   title: "Terms of Service",
-  description: `The terms for reading ${SITE_NAME}: informational content only, not financial advice, verify card terms with issuers, and our affiliate disclosure. Last updated 4 July 2026.`,
+  description: `The terms for reading ${SITE_NAME} (${siteConfig.publisher.legalName}): informational content only, not financial advice, verify card terms with issuers, and our affiliate disclosure. Last updated 2 December 2026.`,
   path: "/terms-of-service",
 });
 
@@ -21,10 +21,12 @@ export default function TermsOfServicePage() {
         <>
           <p>
             These terms govern your use of {siteConfig.name} (cardsorted.com),
-            published by Two Cores Operations Ltd, a company registered in
-            England and Wales. By reading or otherwise using the site you
-            accept them. If you do not accept them, the remedy is simple: do
-            not use the site.
+            published by {siteConfig.publisher.legalName} (Company No.{" "}
+            {siteConfig.publisher.companyNumber}), a company registered in{" "}
+            {siteConfig.publisher.jurisdiction} with its registered office at{" "}
+            {siteConfig.publisher.registeredAddress}. By reading or otherwise
+            using the site you accept them. If you do not accept them, the
+            remedy is simple: do not use the site.
           </p>
         </>
       ),
@@ -56,15 +58,17 @@ export default function TermsOfServicePage() {
       body: (
         <>
           <p>
-            APRs, fees, rewards rates, and signup bonuses are sourced from
-            publicly available issuer information and reviewed monthly. Issuers
-            can and do change their terms at any time, without telling us.
+            APRs, fees, rewards rates, and welcome offers are sourced from
+            publicly available issuer information and reviewed periodically.
+            Issuers can and do change their terms at any time, without telling
+            us.
           </p>
           <p>
-            Always verify current terms directly with the card issuer before
-            applying. Approval for any card is at the sole discretion of the
-            issuer, and an application may result in a hard inquiry that
-            affects your credit score.
+            Rates, fees, and welcome offers change frequently; always verify
+            current terms directly with the card issuer before applying.
+            Approval for any card is at the sole discretion of the issuer, and
+            an application may result in a hard inquiry that affects your
+            credit score.
           </p>
         </>
       ),
@@ -110,12 +114,12 @@ export default function TermsOfServicePage() {
       body: (
         <>
           <p>
-            To the maximum extent permitted by law, Two Cores Operations Ltd
-            and its editors are not liable for any loss or damage arising from
-            your use of the site or your reliance on its content, including
-            decisions to apply for, use, or cancel any financial product.
-            Nothing in these terms excludes liability that cannot lawfully be
-            excluded.
+            To the maximum extent permitted by law,{" "}
+            {siteConfig.publisher.legalName} and its editors are not liable for
+            any loss or damage arising from your use of the site or your
+            reliance on its content, including decisions to apply for, use, or
+            cancel any financial product. Nothing in these terms excludes
+            liability that cannot lawfully be excluded.
           </p>
         </>
       ),
@@ -126,12 +130,12 @@ export default function TermsOfServicePage() {
       body: (
         <>
           <p>
-            The content, design, and name of {siteConfig.name} belong to Two
-            Cores Operations Ltd. You may read, link to, and quote the site
-            for personal, non-commercial purposes. You may not republish,
-            scrape, or reproduce substantial parts of it without our written
-            permission. Card names and trademarks belong to their respective
-            issuers, who do not sponsor or endorse this site.
+            The content, design, and name of {siteConfig.name} belong to{" "}
+            {siteConfig.publisher.legalName}. You may read, link to, and quote
+            the site for personal, non-commercial purposes. You may not
+            republish, scrape, or reproduce substantial parts of it without our
+            written permission. Card names and trademarks belong to their
+            respective issuers, who do not sponsor or endorse this site.
           </p>
         </>
       ),
@@ -149,7 +153,7 @@ export default function TermsOfServicePage() {
           <p>
             We may revise these terms from time to time; the current version
             is always the one published on this page. These terms were last
-            updated on 4 July 2026. Questions go through the{" "}
+            updated on 2 December 2026. Questions go through the{" "}
             <Link href="/contact" className={linkClass}>
               contact page
             </Link>
@@ -174,7 +178,7 @@ export default function TermsOfServicePage() {
           it is not, and where responsibility sits.
         </p>
         <p className="mt-6 font-mono text-[11px] uppercase tracking-widest text-ink-fade">
-          LAST&nbsp;UPDATED&nbsp;&middot;&nbsp;4&nbsp;JULY&nbsp;2026
+          LAST&nbsp;UPDATED&nbsp;&middot;&nbsp;2&nbsp;DECEMBER&nbsp;2026
         </p>
       </header>
 

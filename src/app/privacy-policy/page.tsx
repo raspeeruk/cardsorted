@@ -5,7 +5,7 @@ import { SITE_NAME, siteConfig } from "@/lib/site.config";
 
 export const metadata: Metadata = createMetadata({
   title: "Privacy Policy",
-  description: `How ${SITE_NAME} handles your data: what little we collect, the cookies involved, and your rights under UK GDPR and the California CCPA. Last updated 4 July 2026.`,
+  description: `How ${SITE_NAME} (${siteConfig.publisher.legalName}) handles your data: what little we collect, the cookies involved, and your rights under UK GDPR and the California CCPA. Last updated 2 December 2026.`,
   path: "/privacy-policy",
 });
 
@@ -20,11 +20,14 @@ export default function PrivacyPolicyPage() {
       body: (
         <>
           <p>
-            {siteConfig.name} (cardsorted.com) is published by Two Cores
-            Operations Ltd, a company registered in England and Wales. Two
-            Cores Operations Ltd is the data controller for the personal
-            information described in this policy. The site is written for
-            readers in the United States, so this policy covers both UK data
+            {siteConfig.name} (cardsorted.com) is published by{" "}
+            {siteConfig.publisher.legalName} (Company No.{" "}
+            {siteConfig.publisher.companyNumber}), a company registered in{" "}
+            {siteConfig.publisher.jurisdiction} with its registered office at{" "}
+            {siteConfig.publisher.registeredAddress}.{" "}
+            {siteConfig.publisher.legalName} is the data controller for the
+            personal information described in this policy. The site is written
+            for readers in the United States, so this policy covers both UK data
             protection law (which applies to us as the publisher) and
             California privacy law (which matters to many of our readers).
           </p>
@@ -80,10 +83,11 @@ export default function PrivacyPolicyPage() {
         <>
           <p>
             {siteConfig.name} is funded by affiliate compensation. When you
-            click an &ldquo;Apply Now&rdquo; or card link, you leave our site
-            and travel to the issuer through an affiliate network, including
-            CJ Affiliate. Those networks set their own cookies and tracking so
-            that an approved application can be attributed to us.
+            click an &ldquo;Apply&rdquo; or partner card link, you leave our
+            site and travel to the issuer through an affiliate network,
+            including CJ Affiliate, Impact, or FlexOffers. Those networks set
+            their own cookies and tracking so that an approved application can
+            be attributed to us.
           </p>
           <p>
             That tracking belongs to the networks and issuers, not to us. We
@@ -169,7 +173,8 @@ export default function PrivacyPolicyPage() {
           </p>
           <p>
             If this policy changes, the new version will be published here
-            with a revised date. This version was last updated on 4 July 2026.
+            with a revised date. This version was last updated on 2 December
+            2026.
           </p>
         </>
       ),
@@ -190,7 +195,7 @@ export default function PrivacyPolicyPage() {
           it goes, and the rights you hold over it.
         </p>
         <p className="mt-6 font-mono text-[11px] uppercase tracking-widest text-ink-fade">
-          LAST&nbsp;UPDATED&nbsp;&middot;&nbsp;4&nbsp;JULY&nbsp;2026
+          LAST&nbsp;UPDATED&nbsp;&middot;&nbsp;2&nbsp;DECEMBER&nbsp;2026
         </p>
       </header>
 
@@ -224,7 +229,9 @@ export default function PrivacyPolicyPage() {
               <span className="text-accent">?</span>
             </h2>
             <p className="mt-4 font-body text-lg leading-relaxed text-ink-mid">
-              Write to Two Cores Operations Ltd through the{" "}
+              Write to {siteConfig.publisher.legalName} (Company No.{" "}
+              {siteConfig.publisher.companyNumber},{" "}
+              {siteConfig.publisher.registeredAddress}) through the{" "}
               <Link href="/contact" className={linkClass}>
                 contact page
               </Link>{" "}

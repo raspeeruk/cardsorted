@@ -25,7 +25,7 @@ export const guides: Guide[] = [
     description:
       "Understand FICO and VantageScore models, what factors affect your score, and how to improve it before applying for a credit card.",
     category: "Credit Basics",
-    author: "Rachel Torres, CFP",
+    author: "CardSorted Editorial Team",
     readingTime: "8 min read",
     sections: [
       {
@@ -73,7 +73,7 @@ export const guides: Guide[] = [
     description:
       "Timing matters. Learn when your approval odds are highest and how to prepare your credit profile before applying.",
     category: "Strategy",
-    author: "David Chen, CFA",
+    author: "CardSorted Editorial Team",
     readingTime: "6 min read",
     sections: [
       {
@@ -116,7 +116,7 @@ export const guides: Guide[] = [
     description:
       "A practical framework for earning more points, cash back, and miles from your everyday spending without changing your budget.",
     category: "Rewards Strategy",
-    author: "Rachel Torres, CFP",
+    author: "CardSorted Editorial Team",
     readingTime: "7 min read",
     sections: [
       {
@@ -164,7 +164,7 @@ export const guides: Guide[] = [
     description:
       "Learn how balance transfers can save you hundreds in interest, the fees involved, and how to pick the right 0% APR card.",
     category: "Debt Management",
-    author: "Nina Patel, AFC",
+    author: "CardSorted Editorial Team",
     readingTime: "7 min read",
     sections: [
       {
@@ -212,7 +212,7 @@ export const guides: Guide[] = [
     description:
       "Secured cards are the best way to build or rebuild credit when you have no history or a low score. Here's how to use them effectively.",
     category: "Credit Building",
-    author: "Nina Patel, AFC",
+    author: "CardSorted Editorial Team",
     readingTime: "6 min read",
     sections: [
       {
@@ -255,7 +255,7 @@ export const guides: Guide[] = [
     description:
       "The breakeven math on annual fee cards. When the fee pays for itself — and when you should stick with no-fee options.",
     category: "Strategy",
-    author: "David Chen, CFA",
+    author: "CardSorted Editorial Team",
     readingTime: "5 min read",
     sections: [
       {
@@ -293,7 +293,7 @@ export const guides: Guide[] = [
     description:
       "Increase your approval odds with these straightforward strategies. What issuers look for and how to present a strong application.",
     category: "Credit Basics",
-    author: "Rachel Torres, CFP",
+    author: "CardSorted Editorial Team",
     readingTime: "6 min read",
     sections: [
       {
@@ -326,7 +326,7 @@ export const guides: Guide[] = [
     description:
       "Don't lose 3% on every international purchase. Here's how foreign transaction fees work and the best no-FTF cards for travelers.",
     category: "Travel",
-    author: "David Chen, CFA",
+    author: "CardSorted Editorial Team",
     readingTime: "5 min read",
     sections: [
       {
@@ -364,7 +364,7 @@ export const guides: Guide[] = [
     description:
       "Some people open credit cards just for the signup bonus and move on. Here's how churning works, the risks, and whether it's right for you.",
     category: "Advanced Strategy",
-    author: "David Chen, CFA",
+    author: "CardSorted Editorial Team",
     readingTime: "7 min read",
     sections: [
       {
@@ -407,7 +407,7 @@ export const guides: Guide[] = [
     description:
       "Your credit utilization ratio is the second-biggest factor in your score. Learn how to optimize it and when it's reported.",
     category: "Credit Basics",
-    author: "Nina Patel, AFC",
+    author: "CardSorted Editorial Team",
     readingTime: "5 min read",
     sections: [
       {

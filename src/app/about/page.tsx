@@ -5,7 +5,7 @@ import { SITE_NAME, siteConfig } from "@/lib/site.config";
 
 export const metadata: Metadata = createMetadata({
   title: "About Us",
-  description: `${SITE_NAME} is an independent credit card comparison desk published by Two Cores Operations Ltd. Who we are, what we publish, and how we make money.`,
+  description: `${SITE_NAME} is an independent credit card comparison desk published by ${siteConfig.publisher.legalName}. Who we are, what we publish, and how we make money.`,
   path: "/about",
 });
 
@@ -21,9 +21,12 @@ export default function AboutPage() {
         <>
           <p>
             {siteConfig.name} is an independent card-comparison desk published
-            by Two Cores Operations Ltd, a company registered in England and
-            Wales. The desk covers the United States credit card market, and
-            everything it prints is written for American cardholders.
+            by {siteConfig.publisher.legalName} (Company No.{" "}
+            {siteConfig.publisher.companyNumber}), a company registered in{" "}
+            {siteConfig.publisher.jurisdiction} at{" "}
+            {siteConfig.publisher.registeredAddress}. The desk covers the
+            United States credit card market, and everything it prints is
+            written for American cardholders.
           </p>
           <p>
             We are a publisher, not a lender. {siteConfig.name} is not a bank,
@@ -40,9 +43,9 @@ export default function AboutPage() {
       body: (
         <>
           <p>
-            The archive holds full reviews of 100 major US credit cards, each
-            one read against its issuer agreement and re-verified monthly.
-            Around the reviews we publish three kinds of pages:
+            The archive holds full profiles of 100 major US credit cards,
+            compiled from publicly available issuer disclosures and updated
+            periodically. Around the reviews we publish three kinds of pages:
           </p>
           <ul>
             <li>
@@ -61,9 +64,10 @@ export default function AboutPage() {
             </li>
           </ul>
           <p>
-            Every recommendation is reviewed by our editorial team of
-            credentialed financial professionals (a CFP, a CFA, and an AFC)
-            before it runs.
+            Every review and comparison is produced by the CardSorted Editorial
+            Team ({siteConfig.publisher.legalName}). Rates, fees, and welcome
+            offers change frequently; always verify current terms directly with
+            the card issuer.
           </p>
         </>
       ),

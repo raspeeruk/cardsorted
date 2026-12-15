@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CreditCard } from "@/lib/data/cards";
+import { getAffiliateGoPath } from "@/lib/data/affiliates";
 
 interface ComparisonTableProps {
   cardA: CreditCard;
@@ -34,6 +35,9 @@ const rows: { label: string; render: (card: CreditCard) => string }[] = [
 ];
 
 export function ComparisonTable({ cardA, cardB }: ComparisonTableProps) {
+  const goPathA = getAffiliateGoPath(cardA.slug);
+  const goPathB = getAffiliateGoPath(cardB.slug);
+
   return (
     <div>
       {/* Duel header — A vs B with monumental letters */}
@@ -86,22 +90,40 @@ export function ComparisonTable({ cardA, cardB }: ComparisonTableProps) {
       {/* CTA row */}
       <div className="mt-8 grid grid-cols-12 gap-4">
         <div className="col-span-2" />
-        <a
-          href={cardA.affiliateUrl}
-          target="_blank"
-          rel="noopener noreferrer sponsored"
-          className="col-span-5 border-2 border-ink bg-ink py-4 text-center font-mono text-xs font-bold uppercase tracking-wider text-surface transition-colors hover:bg-accent hover:border-accent"
-        >
-          Apply for Side A&nbsp;&rarr;
-        </a>
-        <a
-          href={cardB.affiliateUrl}
-          target="_blank"
-          rel="noopener noreferrer sponsored"
-          className="col-span-5 border-2 border-ink py-4 text-center font-mono text-xs font-bold uppercase tracking-wider text-ink transition-colors hover:bg-accent hover:border-accent hover:text-surface"
-        >
-          Apply for Side B&nbsp;&rarr;
-        </a>
+        {goPathA ? (
+          <a
+            href={goPathA}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            className="col-span-5 border-2 border-ink bg-ink py-4 text-center font-mono text-xs font-bold uppercase tracking-wider text-surface transition-colors hover:bg-accent hover:border-accent"
+          >
+            Apply for Side A&nbsp;&rarr;
+          </a>
+        ) : (
+          <Link
+            href={`/cards/${cardA.slug}`}
+            className="col-span-5 border-2 border-ink bg-ink py-4 text-center font-mono text-xs font-bold uppercase tracking-wider text-surface transition-colors hover:bg-accent hover:border-accent"
+          >
+            Read Side A Review&nbsp;&rarr;
+          </Link>
+        )}
+        {goPathB ? (
+          <a
+            href={goPathB}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            className="col-span-5 border-2 border-ink py-4 text-center font-mono text-xs font-bold uppercase tracking-wider text-ink transition-colors hover:bg-accent hover:border-accent hover:text-surface"
+          >
+            Apply for Side B&nbsp;&rarr;
+          </a>
+        ) : (
+          <Link
+            href={`/cards/${cardB.slug}`}
+            className="col-span-5 border-2 border-ink py-4 text-center font-mono text-xs font-bold uppercase tracking-wider text-ink transition-colors hover:bg-accent hover:border-accent hover:text-surface"
+          >
+            Read Side B Review&nbsp;&rarr;
+          </Link>
+        )}
       </div>
     </div>
   );

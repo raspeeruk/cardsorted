@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!cat || !sr) return {};
   return createMetadata({
     title: `Best ${cat.name} Cards for ${sr.score} Credit Score (${sr.tierLabel})`,
-    description: `Compare the best ${cat.name.toLowerCase()} credit cards for a ${sr.score} credit score. Filtered by approval odds so you only see cards you can actually get. Updated monthly by ${SITE_NAME}.`,
+    description: `Compare ${cat.name.toLowerCase()} credit cards typically suited to a ${sr.score} credit score on ${SITE_NAME}. Rates, fees, and welcome offers change frequently; verify current terms with the issuer.`,
     path: `/best/${category}/${score}`,
   });
 }

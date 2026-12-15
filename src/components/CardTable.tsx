@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CreditCard } from "@/lib/data/cards";
+import { getAffiliateGoPath } from "@/lib/data/affiliates";
 
 interface CardTableProps {
   cards: CreditCard[];
@@ -120,20 +121,37 @@ export function CardTable({ cards, showScore = false, title }: CardTableProps) {
 
               {/* CTA column */}
               <div className="lg:col-span-2 lg:text-right">
-                <a
-                  href={card.affiliateUrl}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  className="inline-block border-2 border-ink bg-ink px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-surface transition-colors hover:bg-accent hover:border-accent"
-                >
-                  Apply&nbsp;&rarr;
-                </a>
-                <Link
-                  href={`/cards/${card.slug}`}
-                  className="mt-3 block font-mono text-[11px] text-ink-fade hover:text-accent lg:text-right"
-                >
-                  READ&nbsp;THE&nbsp;FULL&nbsp;REVIEW&nbsp;&rarr;
-                </Link>
+                {(() => {
+                  const goPath = getAffiliateGoPath(card.slug);
+                  if (goPath) {
+                    return (
+                      <>
+                        <a
+                          href={goPath}
+                          target="_blank"
+                          rel="noopener noreferrer sponsored"
+                          className="inline-block border-2 border-ink bg-ink px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-surface transition-colors hover:bg-accent hover:border-accent"
+                        >
+                          Apply&nbsp;&rarr;
+                        </a>
+                        <Link
+                          href={`/cards/${card.slug}`}
+                          className="mt-3 block font-mono text-[11px] text-ink-fade hover:text-accent lg:text-right"
+                        >
+                          READ&nbsp;THE&nbsp;FULL&nbsp;REVIEW&nbsp;&rarr;
+                        </Link>
+                      </>
+                    );
+                  }
+                  return (
+                    <Link
+                      href={`/cards/${card.slug}`}
+                      className="inline-block border-2 border-ink bg-ink px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-surface transition-colors hover:bg-accent hover:border-accent"
+                    >
+                      Read&nbsp;Review&nbsp;&rarr;
+                    </Link>
+                  );
+                })()}
               </div>
             </div>
           </li>

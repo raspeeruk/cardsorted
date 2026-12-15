@@ -76,7 +76,7 @@ export default function EditorialPolicyPage() {
       body: (
         <>
           <p>
-            Credit card terms, APRs, rewards rates, and fees are sourced from publicly available issuer information. We review and update card details monthly. However, card terms can change at any time — always verify current terms directly with the card issuer before applying.
+            Credit card terms, APRs, rewards rates, and fees are sourced from publicly available issuer information and reviewed periodically. Rates, fees, and welcome offers change frequently; always verify current terms directly with the card issuer before applying.
           </p>
         </>
       ),
@@ -143,9 +143,9 @@ export default function EditorialPolicyPage() {
               Our editorial team
             </h2>
             <p className="mt-4 font-body text-lg leading-relaxed text-ink-mid">
-              All content on {siteConfig.name} is written or reviewed by credentialed financial professionals.
+              {siteConfig.name} is published by {siteConfig.publisher.legalName} (Company No. {siteConfig.publisher.companyNumber}, {siteConfig.publisher.registeredAddress}). Content is researched and compiled by our editorial desk from publicly available US card issuer terms.
             </p>
-            <ul className="mt-8 grid gap-px bg-rule sm:grid-cols-2">
+            <ul className="mt-8 grid gap-px bg-rule grid-cols-1">
               {AUTHORS.map((author) => (
                 <li key={author.slug} className="bg-surface-card p-6">
                   <p className="masthead-label">BYLINE</p>
